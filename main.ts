@@ -11,9 +11,15 @@
 // Uint32Array indexed by length; length 0 is never written out.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const names = readdirSync('/input');
+// The process driver (grade-local) passes the per-test dirs through env
+// vars; the server mounts them at /input and /output, so fall back to those.
+// (The harness's own null entry uses exactly this pattern.)
+const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+const names = readdirSync(INPUT_DIR);
 const inName = names[0];
-const buf = readFileSync('/input/' + inName);
+const buf = readFileSync(INPUT_DIR + '/' + inName);
 const n = buf.length;
 
 const IS_LETTER = new Uint8Array(256);
@@ -61,5 +67,5 @@ for (let L = 1; L <= maxLen; L++) {
 }
 
 const id = inName.endsWith('.in') ? inName.slice(0, -3) : inName;
-mkdirSync('/output', { recursive: true });
-writeFileSync('/output/' + id + '.out', lines.length ? lines.join('\n') + '\n' : '');
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(OUTPUT_DIR + '/' + id + '.out', lines.length ? lines.join('\n') + '\n' : '');
