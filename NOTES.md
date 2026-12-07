@@ -54,6 +54,13 @@
   - p1-large: 209 ms (5 runs: 201-240 ms)
   - t09-big1: 216 ms (3 runs: 213-218 ms)
   - t10-big2: 224 ms (3 runs: 215-259 ms)
+- grade-local (kit CLI, --driver process, commit 904aa25): 4/4 tests,
+  100/100 points (ex1-3 25/25, p1-large 25/25), passed: 1. First run scored
+  0/4 because main.ts hardcoded /input & /output; the process driver passes
+  the per-test dirs via MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR (the harness's
+  own null entry uses env vars with /input & /output fallback). Fixed in
+  904aa25; the server (docker) mounts at the literal paths, so the fallback
+  covers it.
 - Known bug traps avoided (per RULES): Unicode letters, \w, a-z only, missing
   trailing word, string sort of lengths, length cap 63, chunk-boundary restart,
   low-7-bit test, empty split pieces, lowercasing before matching, 'ascii'
@@ -64,6 +71,6 @@
 - Speed vs field: SEDANG (fastest measured scan locally; field is blind and
   the 5 passed entries' times are withheld; graders are ~5x slower than here,
   caps leave wide headroom).
-- Not checked: dev grade on make.fun (parent runs grade-local/check/submit);
-  Node 22.23.4 runtime (local Node is v24.22.1; code is plain JS, no TS-only
-  syntax, so it runs under type stripping on 22.18+).
+- Not checked: Node 22.23.4 runtime (local Node is v24.22.1; code is plain JS,
+  no TS-only syntax, so it runs under type stripping on 22.18+); server-side
+  hidden tests (parent runs check/submit).
